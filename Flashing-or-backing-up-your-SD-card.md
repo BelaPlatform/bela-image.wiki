@@ -1,11 +1,12 @@
-Welcome to the bela-image wiki!
+You can get the latest available SD card images for Bela from [here](https://github.com/BelaPlatform/bela-image/releases)
 
 #  Flashing or backing up your SD card 
 
-For both these tasks you will need the @dd@ software. It comes with many Linux distributions and is available for MacOS and Windows, although I have not tried to use it on Windows myself.
+For both these tasks you will need the *dd* software. It comes with many Linux distributions and is available for MacOS and Windows.
 
 Put your SD card in the SD card reader. We assume for the rest of this document that your SD card is /dev/mmcblk0
 
+## Unmount the SD card partitions
 Always start by unmounting the SD card in case it is currently mounted. On linux you would do:
 ```
 $ sudo umount /dev/mmcblk0
@@ -17,8 +18,12 @@ $ sudo diskutil unmountDisk /dev/mmcblk0
 
 ## Flashing an SD card
 
-Whether you got an image from somewhere else or you want to flash your own backup image after you bricked your Beaglebone, do as follows.
-First, make sure that the SD card is inserted and that none of its partitions are mounted as explained above, then:
+Once you have downloaded the desired image file file from the [releases page](https://github.com/BelaPlatform/bela-image/releases), you will need to uncompress it. If you are using xz from the command line, run:
+```bash
+$ unxz -k bela_version_date.img
+```
+
+Then, make sure that the SD card is inserted and that none of its partitions are mounted as explained above, then:
 ```bash
 $ sudo dd if=~/bbb_images/your_own_your_precious_backup_image.img of=/dev/mmcblk0
 ```
@@ -27,7 +32,7 @@ $ sudo dd if=~/bbb_images/your_own_your_precious_backup_image.img of=/dev/mmcblk
 
 If you are planning to compress your image file (e.g.: for sharing over the network, or for archiving), you may want to run this command, which fills the unused space with zeros, so that the compressed file will have a smaller size.
 To do this, the lines below will create a file to fill the empty space in the partition and fill it with zeros. The second line will delete the file.
-```
+```bash
 $ sudo dd if=/dev/zero of=/path/to/the/mounted/sdcard/bigfile bs=1M
 $ sudo rm /path/to/the/mounted/sdcard/bigfile
 ```
@@ -38,7 +43,7 @@ In case your partition is smaller than the size of the SD card, you do not need 
 ```
 $ sudo fdisk -u -l /dev/mmcblk0
 ```
-You might get something along the lines of
+On Linux, you would get something along the lines of
 ```
             Device Boot      Start         End      Blocks   Id  System
     /dev/mmcblk0p1   *          63      144584       72261    c  W95 FAT32 (LBA)
@@ -46,9 +51,9 @@ You might get something along the lines of
 ```
 You are interested in the higher value in the "End" column. Pass that value to dd as the count parameter:
 ```
-$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=~/bbb_images/your_own_your_precious_backup_image.img
+$ sudo dd conv=sparse bs=1m count=3743144 if=/dev/mmcblk0 of=~/bbb_images/your_own_your_precious_backup_image.img
 ```
-_Note that on MacOS you would instead get the Start and Size values, so in order to obtain the End value, you'd have to do End=Start+Size-1_
+On MacOS you would instead get the Start and Size values, so in order to obtain the End value, you'd have to do End=Start+Size-1
 
 If, instead, you want to backup the entire the SD card, simply use:
 <pre>
