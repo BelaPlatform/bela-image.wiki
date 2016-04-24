@@ -1,29 +1,36 @@
-You can get the latest available SD card images for Bela from [here](https://github.com/BelaPlatform/bela-image/releases)
+Download the latest available SD card images for Bela [here](https://github.com/BelaPlatform/bela-image/releases).
 
 #  Flashing or backing up your SD card 
 
 For both these tasks you will need the *dd* software. It comes with many Linux distributions and is available for MacOS and Windows.
 
-Put your SD card in the SD card reader. We assume for the rest of this document that your SD card is /dev/mmcblk0
+## Find out the name of your SD card
+Put your SD card in the SD card reader. Use dd to list your volumes by doing the following:
+```
+$ df -h
+```
+Your volumes will be listed - at least one will be your hard drive, and one will be your SD card. If you're not sure which is your SD card, eject it and list your volumes again - the missing volume will be your SD card.
+
+We assume for the rest of this document that your SD card is /dev/mmcblk0
 
 ## Unmount the SD card partitions
-Always start by unmounting the SD card in case it is currently mounted. On linux you would do:
+Always start by unmounting the SD card. Do this one Linux by:
 ```
 $ sudo umount /dev/mmcblk0
 ```
-On MacOS you would do:
+And for MacOS:
 ```
 $ sudo diskutil unmountDisk /dev/mmcblk0
 ```
 
 ## Flashing an SD card
 
-Once you have downloaded the desired image file file from the [releases page](https://github.com/BelaPlatform/bela-image/releases), you will need to uncompress it. If you are using xz from the command line, run:
+Once you have downloaded the desired image file from the [releases page](https://github.com/BelaPlatform/bela-image/releases), you will need to uncompress it. If you are using xz from the command line, run:
 ```bash
 $ unxz -k bela_version_date.img
 ```
 
-Then, make sure that the SD card is inserted and that none of its partitions are mounted as explained above, then:
+Then, make sure that the SD card is inserted and it is unmounted (as explained in the previous step) and:
 ```bash
 $ sudo dd if=~/bbb_images/your_own_your_precious_backup_image.img of=/dev/mmcblk0
 ```
