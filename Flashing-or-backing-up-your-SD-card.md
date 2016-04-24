@@ -71,7 +71,7 @@ You are interested in the higher value in the "End" column. Pass that value to d
 $ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=outputFile.img
 ```
 
-If, instead, you want to backup the entire the SD card, simply use:
+If, instead, you want to backup the entire SD card, simply use:
 <pre>
 $ sudo dd conv=sparse if=/dev/mmcblk0 of=outputFile.img
 </pre>
