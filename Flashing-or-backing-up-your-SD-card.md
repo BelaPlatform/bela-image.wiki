@@ -11,10 +11,12 @@ $ df -h
 ```
 Your volumes will be listed - at least one will be your hard drive, and one will be your SD card. If you're not sure which is your SD card, eject it and list your volumes again - the missing volume will be your SD card.
 
-We assume for the rest of this document that your SD card is /dev/mmcblk0
+We assume for the rest of this document that your SD card is /dev/mmcblk0 . Other valid values could be, e.g.: /dev/sdc or /dev/disk3 . In any case, make sure you:
+* select a disk (e.g.: mmcblk0, sdc, disk3) and _not_ a partition (e.g.: mmcblk0p0, sdc1, disk3s1)
+* select the correct disk (you could delete the entire content of your computer if you were to write to the wrong disk)
 
 ## Unmount the SD card partitions
-Always start by unmounting the SD card. Do this one Linux by:
+Always start by unmounting the SD card. Do this on Linux by:
 ```
 $ sudo umount /dev/mmcblk0
 ```
