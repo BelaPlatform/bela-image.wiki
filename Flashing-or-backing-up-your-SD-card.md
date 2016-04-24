@@ -5,10 +5,15 @@ Download the latest available SD card images for Bela [here](https://github.com/
 For both these tasks you will need the *dd* software. It comes with many Linux distributions and is available for MacOS and Windows.
 
 ## Find out the name of your SD card
-Put your SD card in the SD card reader. Use dd to list your volumes by doing the following:
+Put your SD card in the SD card reader and open a terminal. On Linux:
 ```
-$ df -h
+$ sudo fdisk -l
 ```
+And on MacOS:
+```
+$ diskutil list
+```
+
 Your volumes will be listed - at least one will be your hard drive, and one will be your SD card. If you're not sure which is your SD card, eject it and list your volumes again - the missing volume will be your SD card.
 
 We assume for the rest of this document that your SD card is /dev/mmcblk0 . Other valid values could be, e.g.: /dev/sdc or /dev/disk3 . In any case, make sure you:
@@ -60,7 +65,7 @@ On Linux, you would get something along the lines of
 ```
 You are interested in the higher value in the "End" column. Pass that value to dd as the count parameter:
 ```
-$ sudo dd conv=sparse bs=1m count=3743144 if=/dev/mmcblk0 of=~/bbb_images/your_own_your_precious_backup_image.img
+$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=~/bbb_images/your_own_your_precious_backup_image.img
 ```
 On MacOS you would instead get the Start and Size values, so in order to obtain the End value, you'd have to do End=Start+Size-1
 
