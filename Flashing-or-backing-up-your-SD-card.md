@@ -51,14 +51,16 @@ $ sudo dd if=/dev/zero of=/path/to/the/mounted/sdcard/bigfile bs=1M
 # delete the file you just created
 $ sudo rm /path/to/the/mounted/sdcard/bigfile
 ```
+To run the commands above you need to be able to mount the ext4 partition on the SD card. For instance, you could run them straight from the Beaglebone terminal.
 
 Make sure that the SD card is inserted and unmount all of its partitions as explained above.
 
-In case your partition is smaller than the size of the SD card, you do not need to backup the whole card, so if this is the case, run:
+In case your partition is smaller than the size of the SD card, you do not need to backup the whole card, so if this is the case, run: (Linux only)
 ```
 $ sudo fdisk -u -l /dev/mmcblk0
 ```
-On Linux, you would get something along the lines of
+
+You will get something along the lines of
 ```
             Device Boot      Start         End      Blocks   Id  System
     /dev/mmcblk0p1   *          63      144584       72261    c  W95 FAT32 (LBA)
@@ -66,9 +68,8 @@ On Linux, you would get something along the lines of
 ```
 You are interested in the higher value in the "End" column. Pass that value to dd as the count parameter:
 ```
-$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=~/bbb_images/your_own_your_precious_backup_image.img
+$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=~/bbb_images/outputFile.img
 ```
-On MacOS you would instead get the Start and Size values, so in order to obtain the End value, you'd have to do End=Start+Size-1
 
 If, instead, you want to backup the entire the SD card, simply use:
 <pre>
