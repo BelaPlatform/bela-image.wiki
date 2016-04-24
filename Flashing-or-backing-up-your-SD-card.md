@@ -44,10 +44,11 @@ $ sudo dd if=~/bbb_images/your_own_your_precious_backup_image.img of=/dev/mmcblk
 
 ## Backing up your SD card
 
-If you are planning to compress your image file (e.g.: for sharing over the network, or for archiving), you may want to run this command first, which fills the unused space with zeros, so that the compressed file will have a smaller size.
-To do this, the lines below will create a file to fill the empty space in the partition and fill it with zeros. The second line will delete the file.
+Before backing up the data, if you are planning to compress your image file (e.g.: for sharing over the network, or for archiving), you may want to run the following commands, which fills the unused space with zeros, so that the compressed file will have a smaller size.
 ```bash
+# create a file and fill it with zeros 
 $ sudo dd if=/dev/zero of=/path/to/the/mounted/sdcard/bigfile bs=1M
+# delete the file you just created
 $ sudo rm /path/to/the/mounted/sdcard/bigfile
 ```
 
