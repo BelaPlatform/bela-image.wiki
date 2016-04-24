@@ -39,7 +39,7 @@ $ unxz -k bela_version_date.img
 
 Then, make sure that the SD card is inserted and it is unmounted (as explained in the previous step) and:
 ```bash
-$ sudo dd if=~/bbb_images/your_own_your_precious_backup_image.img of=/dev/mmcblk0
+$ sudo dd if=~/bbb_images/inputFile.img of=/dev/mmcblk0
 ```
 
 ## Backing up your SD card
@@ -68,10 +68,10 @@ You will get something along the lines of
 ```
 You are interested in the higher value in the "End" column. Pass that value to dd as the count parameter:
 ```
-$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=~/bbb_images/outputFile.img
+$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=outputFile.img
 ```
 
 If, instead, you want to backup the entire the SD card, simply use:
 <pre>
-$ sudo dd conv=sparse if=/dev/mmcblk0 of=~/bbb_images/your_own_your_precious_backup_image.img
+$ sudo dd conv=sparse if=/dev/mmcblk0 of=outputFile.img
 </pre>
