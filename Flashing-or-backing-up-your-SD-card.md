@@ -18,7 +18,7 @@ Your volumes will be listed - at least one will be your hard drive, and one will
 
 We assume for the rest of this document that your SD card is /dev/mmcblk0 . Other valid values could be, e.g.: /dev/sdc or /dev/disk3 . In any case, make sure you:
 * select a disk (e.g.: mmcblk0, sdc, disk3) and _not_ a partition (e.g.: mmcblk0p0, sdc1, disk3s1)
-* select the correct disk (you could delete the entire content of your computer if you were to write to the wrong disk)
+* select the correct disk (you could delete the entire content of your computer if you were to write to the wrong disk). If you're unsure, take out your SD card and list your volumes. Re-insert the SD card and list your volumes again; the new volume will be your SD card.
 
 ## Unmount the SD card partitions
 Always start by unmounting the SD card. Do this on Linux by:
