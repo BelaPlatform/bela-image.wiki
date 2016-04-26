@@ -75,3 +75,16 @@ If, instead, you want to backup the entire SD card, simply use:
 <pre>
 $ sudo dd conv=sparse if=/dev/mmcblk0 of=outputFile.img
 </pre>
+
+## Resizing partitions on an existing SD card
+
+The images that we provide try to use smaller filesystem sizes, so that they can be flashed on smaller SD cards. On the other hand, this means you will not be able to use all of the space available on your SD card if it is larger than the size of the image. In order to use all of the space available on your SD card you will need to resize your partition.
+
+If you are on Linux, you can probably use gParted, if it is available for your distribution. Otherwise, the easiest way to do this is to boot the Beaglebone from the EMMC image and resize the SD card inserted in the slot.
+To do so:
+* remove the SD card from your Beaglebone
+* power up the Beaglebone
+* ssh into it (you may receive a warning from your ssh client)
+* insert the SD card. It will show up as /dev/mmcblk1
+* follow instructions here https://access.redhat.com/articles/1190213 to unmount and resize the SD card. Remember to run `resize2fs /dev/mmcblk1` at the end.
+* reboot 
