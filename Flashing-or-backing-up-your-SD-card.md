@@ -13,23 +13,24 @@ And on MacOS:
 ```
 $ diskutil list
 ```
-
+NOTE: on MacOS, if your SD card is, e.g.: in /dev/rdisk3, you will be able to write to the corresponding "raw" disk /dev/rdisk4 (note the additional 'r'). This will make the copy faster.
 Your volumes will be listed - at least one will be your hard drive, and one will be your SD card. If you're not sure which is your SD card, eject it and list your volumes again - the missing volume will be your SD card.
 
-We assume for the rest of this document that your SD card is /dev/mmcblk0 . Other valid values could be, e.g.: /dev/sdc or /dev/disk3 . In any case, make sure you:
+We assume for the rest of this document that your SD card is /dev/rdisk3 . Other valid values could be, e.g.: /dev/sdc or /dev/mmcblk0 . In any case, make sure you:
 * select a disk (e.g.: mmcblk0, sdc, disk3) and _not_ a partition (e.g.: mmcblk0p0, sdc1, disk3s1)
-* select the correct disk (you could delete the entire content of your computer if you were to write to the wrong disk). If you're unsure, take out your SD card and list your volumes. Re-insert the SD card and list your volumes again; the new volume will be your SD card.
+* select the correct disk (you could delete the entire content of your computer if you were to write to the wrong disk).
+
 
 ## Unmount the SD card partitions
 Always start by unmounting the SD card. Do this on Linux by:
 ```
-$ sudo umount /dev/mmcblk0
+$ sudo umount /dev/sdc
 ```
 And for MacOS:
 ```
-$ sudo diskutil unmountDisk /dev/mmcblk0
+$ sudo diskutil unmountDisk /dev/sdc
 ```
-
+NOTE: on MacOS you can
 ## Flashing an SD card
 
 Once you have downloaded the desired image file from the [releases page](https://github.com/BelaPlatform/bela-image/releases), you will need to uncompress it. If you are using xz from the command line, run:
@@ -39,7 +40,7 @@ $ unxz -k bela_version_date.img
 
 Then, make sure that the SD card is inserted and it is unmounted (as explained in the previous step) and:
 ```bash
-$ sudo dd if=~/bbb_images/inputFile.img of=/dev/mmcblk0
+$ sudo dd if=~/bbb_images/inputFile.img of=/dev/sdc bs=1m
 ```
 
 ## Backing up your SD card
@@ -55,7 +56,7 @@ To run the commands above you need to be able to mount the ext4 partition on the
 
 Make sure that the SD card is inserted and unmount all of its partitions as explained above.
 
-In case your partition is smaller than the size of the SD card, you do not need to backup the whole card, so if this is the case, run: (Linux only)
+In case your partition is smaller than the size of the SD card, you do not need to backup the whole card, so if this is the case, run: (Linux only, e.g.: from the BBB)
 ```
 $ sudo fdisk -u -l /dev/mmcblk0
 ```
@@ -68,23 +69,10 @@ You will get something along the lines of
 ```
 You are interested in the higher value in the "End" column. Pass that value to dd as the count parameter:
 ```
-$ sudo dd conv=sparse count=3743144 if=/dev/mmcblk0 of=outputFile.img
+$ sudo dd conv=sparse count=3743144 if=/dev/sdc of=outputFile.img
 ```
 
 If, instead, you want to backup the entire SD card, simply use:
 <pre>
-$ sudo dd conv=sparse if=/dev/mmcblk0 of=outputFile.img
+$ sudo dd conv=sparse if=/dev/sdc of=outputFile.img
 </pre>
-
-## Resizing partitions on an existing SD card
-
-The images that we provide try to use smaller filesystem sizes, so that they can be flashed on smaller SD cards. On the other hand, this means you will not be able to use all of the space available on your SD card if it is larger than the size of the image. In order to use all of the space available on your SD card you will need to resize your partition.
-
-If you are on Linux, you can probably use gParted, if it is available for your distribution. Otherwise, the easiest way to do this is to boot the Beaglebone from the EMMC image and resize the SD card inserted in the slot.
-To do so:
-* remove the SD card from your Beaglebone
-* power up the Beaglebone
-* ssh into it (you may receive a warning from your ssh client)
-* insert the SD card. It will show up as /dev/mmcblk1
-* follow instructions here https://access.redhat.com/articles/1190213 to unmount and resize the SD card. Remember to run `resize2fs /dev/mmcblk1` at the end.
-* reboot 
