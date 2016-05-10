@@ -45,6 +45,14 @@ $ sudo dd if=~/bbb_images/inputFile.img of=/dev/sdc bs=1m
 
 ## Backing up your SD card
 
+The simplest, most straightforward way is to make sure that the SD card is inserted and unmount all of its partitions as explained above and then run the following command:
+<pre>
+$ sudo dd conv=sparse if=/dev/sdc of=outputFile.img
+</pre>
+
+The followings are optional steps which would reduce the size of the .img file:
+
+##### 1. (optional) Fill the empty space with zeros
 Before backing up the data, if you are planning to compress your image file (e.g.: for sharing over the network, or for archiving), you may want to run the following commands, which fills the unused space with zeros, so that the compressed file will have a smaller size.
 ```bash
 # create a file and fill it with zeros 
@@ -54,7 +62,7 @@ $ sudo rm /path/to/the/mounted/sdcard/bigfile
 ```
 To run the commands above you need to be able to mount the ext4 partition on the SD card. For instance, you could run them straight from the Beaglebone terminal.
 
-Make sure that the SD card is inserted and unmount all of its partitions as explained above.
+##### 2. (optional) Determine the amount of data you need to copy
 
 In case your partition is smaller than the size of the SD card, you do not need to backup the whole card, so if this is the case, run: (Linux only, e.g.: from the BBB)
 ```
@@ -71,11 +79,6 @@ You are interested in the higher value in the "End" column. Pass that value to d
 ```
 $ sudo dd conv=sparse count=3743144 if=/dev/sdc of=outputFile.img
 ```
-
-If, instead, you want to backup the entire SD card, simply use:
-<pre>
-$ sudo dd conv=sparse if=/dev/sdc of=outputFile.img
-</pre>
 
 #Resizing partitions on an existing SD card
 
