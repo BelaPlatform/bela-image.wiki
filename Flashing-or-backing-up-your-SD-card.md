@@ -56,7 +56,7 @@ The followings are optional steps which would reduce the size of the .img file:
 Before backing up the data, if you are planning to compress your image file (e.g.: for sharing over the network, or for archiving), you may want to run the following commands, which fills the unused space with zeros, so that the compressed file will have a smaller size.
 ```bash
 # create a file and fill it with zeros 
-$ sudo dd if=/dev/zero of=/path/to/the/mounted/sdcard/bigfile bs=1m
+$ sudo dd if=/dev/zero of=/path/to/the/mounted/sdcard/bigfile bs=1M
 # delete the file you just created
 $ sudo rm /path/to/the/mounted/sdcard/bigfile
 ```
