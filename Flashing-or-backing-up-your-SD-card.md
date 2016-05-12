@@ -35,7 +35,7 @@ NOTE: on MacOS you can
 
 Once you have downloaded the desired image file from the [releases page](https://github.com/BelaPlatform/bela-image/releases), you will need to uncompress it. If you are using xz from the command line, run:
 ```bash
-$ unxz -k bela_version_date.img
+$ unxz -k bela_version_date.img.xz
 ```
 
 Then, make sure that the SD card is inserted and it is unmounted (as explained in the previous step) and:
