@@ -13,11 +13,13 @@ And on MacOS:
 ```
 $ diskutil list
 ```
-NOTE: on MacOS, if your SD card is, e.g.: in /dev/rdisk3, you will be able to write to the corresponding "raw" disk /dev/rdisk4 (note the additional 'r'). This will make the copy faster.
+
 Your volumes will be listed - at least one will be your hard drive, and one will be your SD card. If you're not sure which is your SD card, eject it and list your volumes again - the missing volume will be your SD card.
 
-We assume for the rest of this document that your SD card is /dev/rdisk3 . Other valid values could be, e.g.: /dev/sdc or /dev/mmcblk0 . In any case, make sure you:
-* select a disk (e.g.: mmcblk0, sdc, disk3) and _not_ a partition (e.g.: mmcblk0p0, sdc1, disk3s1)
+NOTE: on MacOS, if your SD card is, e.g.: in /dev/disk3, you will be able to write to the corresponding "raw" disk /dev/rdisk3 (note the additional 'r'). This will make the copy faster.
+
+We assume for the rest of this document that your SD card is /dev/sdc. Other valid values could be, e.g.: /dev/rdisk3 or /dev/mmcblk0 . In any case, make sure you:
+* select a disk (e.g.: sdc, disk3, mmcblk0) and _not_ a partition (e.g.: sdc1, disk3s1, mmcblk0p0)
 * select the correct disk (you could delete the entire content of your computer if you were to write to the wrong disk).
 
 
@@ -30,7 +32,7 @@ And for MacOS:
 ```
 $ sudo diskutil unmountDisk /dev/sdc
 ```
-NOTE: on MacOS you can
+
 ## Flashing an SD card
 
 Once you have downloaded the desired image file from the [releases page](https://github.com/BelaPlatform/bela-image/releases), you will need to uncompress it. If you are using xz from the command line, run:
@@ -50,7 +52,7 @@ The simplest, most straightforward way is to make sure that the SD card is inser
 $ sudo dd conv=sparse if=/dev/sdc of=outputFile.img
 </pre>
 
-The followings are optional steps which would reduce the size of the .img file:
+The following are optional steps which would reduce the size of the .img file:
 
 ##### 1. (optional) Fill the empty space with zeros
 Before backing up the data, if you are planning to compress your image file (e.g.: for sharing over the network, or for archiving), you may want to run the following commands, which fills the unused space with zeros, so that the compressed file will have a smaller size.
