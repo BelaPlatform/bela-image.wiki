@@ -42,7 +42,7 @@ $ unxz -k bela_version_date.img.xz
 
 Then, make sure that the SD card is inserted and it is unmounted (as explained in the previous step) and:
 ```bash
-$ sudo dd if=~/bbb_images/inputFile.img of=/dev/sdc bs=1m
+$ sudo dd if=~/bbb_images/inputFile.img of=/dev/sdc bs=1024k
 ```
 
 ## Backing up your SD card
