@@ -91,6 +91,6 @@ To do so:
 * remove the SD card from your Beaglebone
 * power up the Beaglebone
 * ssh into it (you may receive a warning from your ssh client)
-* insert the SD card. It will show up as /dev/mmcblk1
+* insert the SD card. It will show up as `/dev/mmcblk1`. You will want to resize partition `/dev/mmcblk1p2`
 * follow instructions here https://access.redhat.com/articles/1190213 to unmount and resize the SD card. Remember to run `resize2fs /dev/mmcblk1p2` at the end.
 * reboot
