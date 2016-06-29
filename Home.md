@@ -1,1 +1,1 @@
-Welcome to the bela-image wiki!
+To learn how to flash these images to an SD card, have a look at the [Bela wiki](https://github.com/BelaPlatform/Bela/wiki/Manage-your-SD-card#flashing-the-bela-image)
